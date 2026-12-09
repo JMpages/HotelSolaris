@@ -1,0 +1,11 @@
+﻿"""Fixtures compartidas del proyecto de pruebas de Hotel Solaris.
+
+La implementación de las fixtures de navegador, autenticación, restauración
+ de base de datos y captura de evidencias se incorporará en una fase posterior.
+"""
+
+# Fixtures previstas:
+# - driver: crea y cierra Chrome o Edge mediante Selenium Manager.
+# - login_recepcion: inicia sesión con un usuario de recepción.
+# - bd_limpia: restaura los datos semilla antes de pruebas que modifican datos.
+# - captura_en_fallo: guarda una captura asociada al caso fallido.

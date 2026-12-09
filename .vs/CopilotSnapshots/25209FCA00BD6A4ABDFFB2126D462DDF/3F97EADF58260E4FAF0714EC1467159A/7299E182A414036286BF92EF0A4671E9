@@ -1,0 +1,21 @@
+﻿"""Casos TC-RES-21 a TC-RES-30: huéspedes, capacidad y disponibilidad.
+
+Responsable: Jonathan Briceño.
+Los escenarios se implementarán con Page Objects en una fase posterior.
+"""
+
+import pytest
+
+
+pytestmark = [pytest.mark.persona_jonathanb, pytest.mark.ciclo1]
+
+# TC-RES-21 Un huésped
+# TC-RES-22 Huéspedes igual a capacidad
+# TC-RES-23 Un huésped por encima de capacidad
+# TC-RES-24 Dos huéspedes por encima de capacidad
+# TC-RES-25 Exceder capacidad más dos extras
+# TC-RES-26 Cero huéspedes
+# TC-RES-27 Texto en cantidad de huéspedes
+# TC-RES-28 Habitación ocupada
+# TC-RES-29 Habitación en mantenimiento
+# TC-RES-30 Habitación con otra reserva en fechas coincidentes

@@ -1,0 +1,295 @@
+<!DOCTYPE html><html lang="es" style=""><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Hotel Solaris - Consultas</title>
+<!-- Tailwind CSS v3 with Plugins -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Google Fonts: Plus Jakarta Sans -->
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<!-- Tailwind Configuration -->
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          colors: {
+            sidebar: {
+              DEFAULT: '#070f1e',
+              item: '#94a3b8',
+              active: '#1e60f0',
+              hover: '#0e1d38'
+            }
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-slate-100 font-sans text-slate-800 antialiased min-h-screen flex">
+<!-- BEGIN: LeftSidebar -->
+<aside class="w-72 bg-[#060e1d] text-slate-300 flex flex-col justify-between shrink-0 min-h-screen py-6 px-4 select-none" data-purpose="sidebar-navigation">
+<!-- Top Brand & Navigation -->
+<div class="space-y-7">
+<!-- Hotel Brand / Logo -->
+<div class="flex items-center gap-3 px-3">
+<div class="w-11 h-11 rounded-xl bg-blue-600 flex items-center justify-center text-white shadow-lg shadow-blue-600/30">
+<svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+<path d="M4 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16h8v-8a1 1 0 0 0-1-1h-1v-2h1a3 3 0 0 1 3 3v8h1v2H2v-2h2zm2-2h6V5H6v14zm8 0h6v-6h-6v6zm-6-8h2v2H8v-2zm0-4h2v2H8V7zm0 8h2v2H8v-2z"></path>
+</svg>
+</div>
+<div>
+<div class="font-bold tracking-wider text-base text-white uppercase leading-none">Hotel Solaris</div>
+<div class="flex items-center gap-1 mt-1">
+<div class="flex text-amber-400 text-xs">
+<span class="">★</span><span class="">★</span><span class="">★</span><span class="">★</span><span class="">★</span>
+</div>
+<span class="text-[10px] uppercase font-semibold text-slate-400 tracking-wider">Gestión</span>
+</div>
+</div>
+</div>
+<!-- Navigation Links -->
+<nav class="space-y-6 text-sm">
+<!-- MENÚ PRINCIPAL -->
+<div>
+<div class="text-[11px] font-bold text-slate-400 tracking-wider uppercase px-3 mb-2">Menú Principal</div>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl font-medium text-slate-300 hover:text-white hover:bg-white/5 transition-all" href="#">
+<svg class="w-5 h-5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+<span class="">Dashboard</span>
+</a>
+</div>
+<!-- OPERACIONES -->
+<div>
+<div class="text-[11px] font-bold text-slate-400 tracking-wider uppercase px-3 mb-2">Operaciones</div>
+<div class="space-y-1">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl font-medium text-slate-300 hover:text-white hover:bg-white/5 transition-all" href="#">
+<svg class="w-5 h-5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+<span class="">Check-In / Check-Out</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl font-medium text-slate-300 hover:text-white hover:bg-white/5 transition-all" href="#">
+<svg class="w-5 h-5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+<span class="">Reservas</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl font-medium text-slate-300 hover:text-white hover:bg-white/5 transition-all" href="#">
+<svg class="w-5 h-5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+<span class="">Habitaciones</span>
+</a>
+</div>
+</div>
+<!-- GESTIÓN & SERVICIOS -->
+<div>
+<div class="text-[11px] font-bold text-slate-400 tracking-wider uppercase px-3 mb-2">Gestión &amp; Servicios</div>
+<div class="space-y-1">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl font-medium text-slate-300 hover:text-white hover:bg-white/5 transition-all" href="#">
+<svg class="w-5 h-5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+<span class="">Clientes</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl font-medium text-slate-300 hover:text-white hover:bg-white/5 transition-all" href="#">
+<svg class="w-5 h-5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+<span class="">Servicios</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl font-medium text-slate-300 hover:text-white hover:bg-white/5 transition-all" href="#">
+<svg class="w-5 h-5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+<span class="">Pagos</span>
+</a>
+</div>
+</div>
+<!-- ADMINISTRACIÓN & REPORTES -->
+<div>
+<div class="text-[11px] font-bold text-slate-400 tracking-wider uppercase px-3 mb-2">Administración &amp; Reportes</div>
+<div class="space-y-1">
+<!-- Active Consultas Pill -->
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl font-semibold bg-blue-600 text-white shadow-md shadow-blue-600/30 transition-all" href="#">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"></path>
+</svg>
+<span class="">Consultas</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl font-medium text-slate-300 hover:text-white hover:bg-white/5 transition-all" href="#">
+<svg class="w-5 h-5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+<span class="">Reportes</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl font-medium text-slate-300 hover:text-white hover:bg-white/5 transition-all" href="#">
+<svg class="w-5 h-5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+<span class="">Usuarios</span>
+</a>
+</div>
+</div>
+</nav>
+</div>
+<!-- Bottom User Profile & Logout -->
+<div class="pt-6 border-t border-slate-800/80 space-y-3 px-1">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-blue-950 border border-blue-500/40 text-blue-400 flex items-center justify-center font-bold text-sm">
+<svg class="w-5 h-5 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</div>
+<div class="overflow-hidden">
+<div class="text-sm font-semibold text-white truncate">Administrador General</div>
+<div class="text-[11px] text-slate-400 font-medium tracking-wide uppercase">ADMINISTRADOR</div>
+</div>
+</div>
+<button class="flex items-center gap-2 text-rose-400/90 hover:text-rose-300 text-xs font-semibold pt-1 px-1 transition-colors" type="button">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+<span class="">Cerrar sesión</span>
+</button>
+</div>
+</aside>
+<!-- END: LeftSidebar -->
+<!-- BEGIN: MainContent -->
+<main class="flex-1 p-8 overflow-y-auto" data-purpose="main-wrapper">
+<!-- Unifying White Surface Card -->
+<div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-8 max-w-[1580px] mx-auto min-h-[calc(100vh-4rem)] flex flex-col justify-between">
+<div>
+<!-- Internal Header Section -->
+<header class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-slate-100">
+<div>
+<div class="flex items-center gap-3">
+<h1 class="text-2xl font-bold text-slate-900 tracking-tight">Consultas de Disponibilidad</h1>
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-blue-50 text-blue-600 border border-blue-100">
+                4 disponibles
+              </span>
+</div>
+<p class="text-sm text-slate-500 mt-1">Verifique en tiempo real habitaciones libres, tarifas por noche y capacidad para fechas seleccionadas.</p>
+</div>
+<!-- Quick Actions/Filter Summary -->
+
+</header>
+<!-- Search & Filter Controls Bar -->
+<section class="my-6 bg-slate-50/70 p-4 rounded-xl border border-slate-200" data-purpose="availability-filters">
+<form class="flex flex-col lg:flex-row items-stretch lg:items-end gap-3 w-full"><div class="flex-1 min-w-[220px]"><label class="block text-xs font-bold text-slate-700 mb-1.5">Fechas de estadía</label><button class="w-full h-11 flex items-center justify-between px-3.5 bg-white border border-slate-200 rounded-xl hover:border-blue-400 focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all text-left shadow-sm group" type="button"><div class="flex items-center gap-2.5 min-w-0"><div class="w-7 h-7 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center shrink-0 group-hover:bg-blue-600 group-hover:text-white transition-colors"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg></div><div class="truncate"><span class="text-xs font-bold text-slate-800">14 Sep - 17 Sep</span><span class="text-[11px] text-slate-400 font-medium ml-1">2026</span></div></div><div class="flex items-center gap-1 shrink-0"><span class="px-2 py-0.5 rounded-md bg-blue-50 text-blue-700 text-[11px] font-semibold border border-blue-100">3 noches</span><svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg></div></button></div><div class="flex-1 min-w-[180px]"><label class="block text-xs font-bold text-slate-700 mb-1.5">Huéspedes</label><div class="relative"><select class="w-full h-11 pl-3.5 pr-8 bg-white border border-slate-200 rounded-xl text-xs text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500 font-medium shadow-sm cursor-pointer appearance-none truncate"><option>1 Huésped (Adulto)</option><option selected="">2 Huéspedes (2 Adultos)</option><option>3 Huéspedes</option><option>4+ Huéspedes (Familiar)</option></select><svg class="w-4 h-4 text-slate-400 absolute right-3 top-3.5 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg></div></div><div class="flex-1 min-w-[180px]"><label class="block text-xs font-bold text-slate-700 mb-1.5">Tipo de habitación</label><div class="relative"><select class="w-full h-11 pl-3.5 pr-8 bg-white border border-slate-200 rounded-xl text-xs text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500 font-medium shadow-sm cursor-pointer appearance-none truncate"><option selected="">Todas las categorías</option><option>Sencilla</option><option>Doble</option><option>Suite Presidencial</option><option>Familiar</option></select><svg class="w-4 h-4 text-slate-400 absolute right-3 top-3.5 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg></div></div><div class="flex items-center gap-2 shrink-0 pt-1 lg:pt-0"><button class="h-11 inline-flex items-center justify-center gap-2 px-5 bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold rounded-xl shadow-md shadow-blue-600/20 transition-all" type="button"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg><span class="">Buscar</span></button><button class="w-11 h-11 flex items-center justify-center text-slate-500 hover:text-slate-700 bg-white border border-slate-200 hover:bg-slate-50 rounded-xl shadow-sm transition-colors shrink-0" title="Limpiar filtros" type="button"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg></button></div></form>
+</section>
+<!-- Section Title: Habitaciones disponibles -->
+<div class="flex items-center justify-between mt-8 mb-5">
+<h2 class="text-base font-bold text-slate-800">Resultados de disponibilidad</h2>
+<span class="text-xs font-medium text-slate-500">Mostrando 4 opciones en tiempo real</span>
+</div>
+<!-- Room Cards Grid -->
+<section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6" data-purpose="room-results-grid"><!-- ROOM CARD 1: Sencilla (101) -->
+<article class="flex flex-col bg-white rounded-2xl border border-slate-200/90 overflow-hidden hover:shadow-lg hover:border-blue-200 transition-all group">
+  <!-- Image -->
+  <div class="relative h-48 w-full bg-slate-100 overflow-hidden">
+    <img alt="Habitación 101 - Sencilla" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDkxP-0T39lD69A2nvFyIEecB_H5GQPA5yRyKHoolgTZpcni3w9_WrfXbY4UH9UdQbr6JsMdimDvfysQRET7MAlq5n2Gt1R0AlMqZm0zmP5jS1MbSoHAfGcEBFTWmBfatQ8WnupxrgeyZLmEOFr8u6PiQE7xrVqTkXf6vfr43c7cQMff1Jj8HzWe63QCwWFCfyZINd-8wjbMLxafAGTxapwXvaxJ31_07j-G1Ocjhn-Ir2h7Qjt5kvS">
+    <div class="absolute top-3 right-3">
+      <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-white/95 text-emerald-700 border border-emerald-200 shadow-sm backdrop-blur-sm">
+        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+        Disponible
+      </span>
+    </div>
+    <div class="absolute bottom-3 left-3">
+      <span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-slate-900/80 text-white backdrop-blur-sm">Piso 1</span>
+    </div>
+  </div>
+  <!-- Card Body -->
+  <div class="p-5 flex-1 flex flex-col justify-between"><div><div class="flex items-center justify-between gap-2 mb-1"><h3 class="text-base font-bold text-slate-900 tracking-tight whitespace-nowrap">Hab. 101</h3><span class="inline-flex items-center gap-1 text-xs font-semibold text-slate-600 bg-slate-50 px-2 py-1 rounded-lg border border-slate-200/70 cursor-help" title="1 huésped"><svg class="w-3.5 h-3.5 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg><span class="">1</span></span></div><p class="text-xs font-medium text-blue-600">Estándar Sencilla</p><div class="mt-3.5 pt-3 border-t border-slate-100 flex flex-wrap items-center gap-1.5"><span class="inline-flex items-center gap-1 text-[11px] font-medium px-2 py-1 rounded-md bg-slate-50 text-slate-600 border border-slate-200/70" title="Wi-Fi"><svg class="w-3 h-3 text-blue-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M8.111 16.404a5.5 5.5 0 017.778 0M12 20h.01m-7.08-7.071c3.904-3.905 10.236-3.905 14.141 0M1.394 9.393c5.857-5.857 15.355-5.857 21.213 0" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>Wi-Fi</span><span class="inline-flex items-center gap-1 text-[11px] font-medium px-2 py-1 rounded-md bg-slate-50 text-slate-600 border border-slate-200/70" title="Aire Acondicionado"><svg class="w-3 h-3 text-blue-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>A/C</span><span class="inline-flex items-center gap-1 text-[11px] font-medium px-2 py-1 rounded-md bg-slate-50 text-slate-600 border border-slate-200/70" title="Smart TV"><svg class="w-3 h-3 text-blue-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>Smart TV</span></div></div><div class="mt-5 pt-4 border-t border-slate-100 flex flex-col gap-3"><div class="flex items-baseline gap-1.5"><span class="text-2xl font-bold text-slate-900 tracking-tight">$45.00</span><span class="text-xs text-slate-500 font-medium">/ por noche</span></div><button class="w-full h-10 inline-flex items-center justify-center gap-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs transition-colors shadow-sm" type="button"><span class="">Reservar</span><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg></button></div></div>
+</article>
+
+<!-- ROOM CARD 2: Doble (102) -->
+<article class="flex flex-col bg-white rounded-2xl border border-slate-200/90 overflow-hidden hover:shadow-lg hover:border-blue-200 transition-all group">
+  <!-- Image -->
+  <div class="relative h-48 w-full bg-slate-100 overflow-hidden">
+    <img alt="Habitación 102 - Doble" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" src="https://lh3.googleusercontent.com/aida-public/AB6AXuASD0vkVVrApZG54EqxuXjq-J4kF7JbHFR9lF2vqvH0G3syiqD97k5ypsqCAR19lOJ_V5DGtMq-ISA8dWUJnRk84pK7Ff_euH_NHLYf1xkzgzXvBwqzw6ftUw9B0HqVeqdVDClWTCWEgJjPHFhhtu7uQunRPZk6tEEQV78Hu4ZLV13yLaFseN3-d2P8nS6M1BCGN1hsEM-oQ4AQsc4F-pnyJXT_ldcQUi2yDOkg7VMA-WXXYoMWFys6">
+    <div class="absolute top-3 right-3">
+      <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-white/95 text-emerald-700 border border-emerald-200 shadow-sm backdrop-blur-sm">
+        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+        Disponible
+      </span>
+    </div>
+    <div class="absolute bottom-3 left-3">
+      <span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-slate-900/80 text-white backdrop-blur-sm">Piso 1</span>
+    </div>
+  </div>
+  <!-- Card Body -->
+  <div class="p-5 flex-1 flex flex-col justify-between"><div><div class="flex items-center justify-between gap-2 mb-1"><h3 class="text-base font-bold text-slate-900 tracking-tight whitespace-nowrap">Hab. 102</h3><span class="inline-flex items-center gap-1 text-xs font-semibold text-slate-600 bg-slate-50 px-2 py-1 rounded-lg border border-slate-200/70 cursor-help" title="2 huéspedes"><svg class="w-3.5 h-3.5 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg><span class="">2</span></span></div><p class="text-xs font-medium text-blue-600">Doble Matrimonial</p><div class="mt-3.5 pt-3 border-t border-slate-100 flex flex-wrap items-center gap-1.5"><span class="inline-flex items-center gap-1 text-[11px] font-medium px-2 py-1 rounded-md bg-slate-50 text-slate-600 border border-slate-200/70" title="Wi-Fi"><svg class="w-3 h-3 text-blue-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M8.111 16.404a5.5 5.5 0 017.778 0M12 20h.01m-7.08-7.071c3.904-3.905 10.236-3.905 14.141 0M1.394 9.393c5.857-5.857 15.355-5.857 21.213 0" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>Wi-Fi</span><span class="inline-flex items-center gap-1 text-[11px] font-medium px-2 py-1 rounded-md bg-slate-50 text-slate-600 border border-slate-200/70" title="Aire Acondicionado"><svg class="w-3 h-3 text-blue-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>A/C</span><span class="inline-flex items-center gap-1 text-[11px] font-medium px-2 py-1 rounded-md bg-slate-50 text-slate-600 border border-slate-200/70" title="Balcón"><svg class="w-3 h-3 text-blue-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>Balcón</span></div></div><div class="mt-5 pt-4 border-t border-slate-100 flex flex-col gap-3"><div class="flex items-baseline gap-1.5"><span class="text-2xl font-bold text-slate-900 tracking-tight">$65.00</span><span class="text-xs text-slate-500 font-medium">/ por noche</span></div><button class="w-full h-10 inline-flex items-center justify-center gap-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs transition-colors shadow-sm" type="button"><span class="">Reservar</span><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg></button></div></div>
+</article>
+
+<!-- ROOM CARD 3: Suite Presidencial (201) -->
+<article class="flex flex-col bg-white rounded-2xl border border-slate-200/90 overflow-hidden hover:shadow-lg hover:border-blue-200 transition-all group">
+  <!-- Image -->
+  <div class="relative h-48 w-full bg-slate-100 overflow-hidden">
+    <img alt="Habitación 201 - Suite Presidencial" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC_nCSxyNxcFk7DTpbzKG7V6gyjD3dox2TjuGSTrUIBZjX7rX3aO8CkIuKEHl_dyig-XZKBtJMsabw_Dk7J455NJ-g3jQDUt-3YwNMbkvli1aQuUhKUip24dWBRaGk-C6FK4Y8ptvYo-634zPLNcaXqGKcM2GLjaqoXQiFGeHcTv00p2NlsS3fYnq9SOsCdYJYn9D_EDLkZQdf_ygNRIifte9gJ-ZLqUdWCXe89t0FVTnTLkho2WDLo">
+    <div class="absolute top-3 right-3">
+      <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-white/95 text-emerald-700 border border-emerald-200 shadow-sm backdrop-blur-sm">
+        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+        Disponible
+      </span>
+    </div>
+    <div class="absolute bottom-3 left-3 flex items-center gap-1">
+      <span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-blue-600 text-white backdrop-blur-sm">Premium</span>
+      <span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-slate-900/80 text-white backdrop-blur-sm">Piso 2</span>
+    </div>
+  </div>
+  <!-- Card Body -->
+  <div class="p-5 flex-1 flex flex-col justify-between"><div><div class="flex items-center justify-between gap-2 mb-1"><h3 class="text-base font-bold text-slate-900 tracking-tight whitespace-nowrap">Hab. 201</h3><span class="inline-flex items-center gap-1 text-xs font-semibold text-slate-600 bg-slate-50 px-2 py-1 rounded-lg border border-slate-200/70 cursor-help" title="4 huéspedes"><svg class="w-3.5 h-3.5 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg><span class="">4</span></span></div><p class="text-xs font-medium text-blue-600">Suite Presidencial</p><div class="mt-3.5 pt-3 border-t border-slate-100 flex flex-wrap items-center gap-1.5"><span class="inline-flex items-center gap-1 text-[11px] font-medium px-2 py-1 rounded-md bg-slate-50 text-slate-600 border border-slate-200/70" title="Jacuzzi"><svg class="w-3 h-3 text-blue-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>Jacuzzi</span><span class="inline-flex items-center gap-1 text-[11px] font-medium px-2 py-1 rounded-md bg-slate-50 text-slate-600 border border-slate-200/70" title="Vista al mar"><svg class="w-3 h-3 text-blue-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 00-9.78 2.096A4.001 4.001 0 003 15z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>Vista al mar</span><span class="inline-flex items-center gap-1 text-[11px] font-medium px-2 py-1 rounded-md bg-slate-50 text-slate-600 border border-slate-200/70" title="Minibar"><svg class="w-3 h-3 text-blue-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>Minibar</span></div></div><div class="mt-5 pt-4 border-t border-slate-100 flex flex-col gap-3"><div class="flex items-baseline gap-1.5"><span class="text-2xl font-bold text-slate-900 tracking-tight">$120.00</span><span class="text-xs text-slate-500 font-medium">/ por noche</span></div><button class="w-full h-10 inline-flex items-center justify-center gap-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs transition-colors shadow-sm" type="button"><span class="">Reservar</span><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg></button></div></div>
+</article>
+
+<!-- ROOM CARD 4: Familiar (202) -->
+<article class="flex flex-col bg-white rounded-2xl border border-slate-200/90 overflow-hidden hover:shadow-lg hover:border-blue-200 transition-all group">
+  <!-- Image -->
+  <div class="relative h-48 w-full bg-slate-100 overflow-hidden">
+    <img alt="Habitación 202 - Familiar" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDvCFSDDKr2yo95YgXNG6oa8bMAnYX91HcTetMlCSULpi69TyjF_lhdVvIrfwS70DwUyWqgMgiBzMCqN1lslgh3wMmkrgYSgGtuMsHYTNQnXmymCF6uLRnxwYKhTiXXq-rCVcPS4wihZBON2rInhqJTCCJ2DDLyFrDdjshxnTX5LnghIcXSs3unrsdS6xVPkOlpU4O1M5dQX40rhsSUIbMkCQ6MTjAv0fGwSgxigFx0cCl1qiWQx9lu">
+    <div class="absolute top-3 right-3">
+      <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-white/95 text-emerald-700 border border-emerald-200 shadow-sm backdrop-blur-sm">
+        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+        Disponible
+      </span>
+    </div>
+    <div class="absolute bottom-3 left-3">
+      <span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-slate-900/80 text-white backdrop-blur-sm">Piso 2</span>
+    </div>
+  </div>
+  <!-- Card Body -->
+  <div class="p-5 flex-1 flex flex-col justify-between"><div><div class="flex items-center justify-between gap-2 mb-1"><h3 class="text-base font-bold text-slate-900 tracking-tight whitespace-nowrap">Hab. 202</h3><span class="inline-flex items-center gap-1 text-xs font-semibold text-slate-600 bg-slate-50 px-2 py-1 rounded-lg border border-slate-200/70 cursor-help" title="6 huéspedes"><svg class="w-3.5 h-3.5 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg><span class="">6</span></span></div><p class="text-xs font-medium text-blue-600">Suite Familiar</p><div class="mt-3.5 pt-3 border-t border-slate-100 flex flex-wrap items-center gap-1.5"><span class="inline-flex items-center gap-1 text-[11px] font-medium px-2 py-1 rounded-md bg-slate-50 text-slate-600 border border-slate-200/70" title="Wi-Fi"><svg class="w-3 h-3 text-blue-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M8.111 16.404a5.5 5.5 0 017.778 0M12 20h.01m-7.08-7.071c3.904-3.905 10.236-3.905 14.141 0M1.394 9.393c5.857-5.857 15.355-5.857 21.213 0" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>Wi-Fi</span><span class="inline-flex items-center gap-1 text-[11px] font-medium px-2 py-1 rounded-md bg-slate-50 text-slate-600 border border-slate-200/70" title="2 Camas Queen"><svg class="w-3 h-3 text-blue-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M3 10h18M3 14h18m-9-4v8m-7 0h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>2 Queen</span><span class="inline-flex items-center gap-1 text-[11px] font-medium px-2 py-1 rounded-md bg-slate-50 text-slate-600 border border-slate-200/70" title="Sala"><svg class="w-3 h-3 text-blue-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16m-7 6h7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>Sala</span></div></div><div class="mt-5 pt-4 border-t border-slate-100 flex flex-col gap-3"><div class="flex items-baseline gap-1.5"><span class="text-2xl font-bold text-slate-900 tracking-tight">$150.00</span><span class="text-xs text-slate-500 font-medium">/ por noche</span></div><button class="w-full h-10 inline-flex items-center justify-center gap-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs transition-colors shadow-sm" type="button"><span class="">Reservar</span><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg></button></div></div>
+</article></section>
+</div>
+<!-- Unified Card Pagination Footer -->
+<footer class="pt-6 mt-8 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+<div class="">
+          Mostrando <span class="font-semibold text-slate-800">1</span> a <span class="font-semibold text-slate-800">4</span> de <span class="font-semibold text-slate-800">4</span> habitaciones disponibles
+        </div>
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-2">
+<span class="">Resultados por página:</span>
+<span class="font-semibold text-slate-700 bg-slate-100 px-2 py-0.5 rounded">8</span>
+</div>
+<div class="flex items-center gap-1">
+<button class="w-8 h-8 rounded-lg border border-slate-200 flex items-center justify-center text-slate-300 cursor-not-allowed" disabled="">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M15 19l-7-7 7-7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</button>
+<button class="w-8 h-8 rounded-lg bg-blue-600 text-white font-semibold flex items-center justify-center">1</button>
+<button class="w-8 h-8 rounded-lg border border-slate-200 flex items-center justify-center text-slate-300 cursor-not-allowed" disabled="">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</button>
+</div>
+</div>
+</footer>
+</div>
+</main>
+<!-- END: MainContent -->
+
+
+</body></html>

@@ -1,0 +1,7 @@
+﻿<Solution>
+  <Project Path="HotelSolaris.Datos/HotelSolaris.Datos.vbproj" Id="3cada56c-a134-4e3a-8031-492a135922a2" />
+  <Project Path="HotelSolaris.Entidades/HotelSolaris.Entidades.vbproj" Id="35beaaab-059f-4045-86e6-b33bc6f499c3" />
+  <Project Path="HotelSolaris.Negocio/HotelSolaris.Negocio.vbproj" Id="1b1e0cca-835c-438d-b720-504b06af026e" />
+  <Project Path="HotelSolaris.Utilidades/HotelSolaris.Utilidades.vbproj" Id="5b2c4e75-39be-463d-b648-20d303ea06b3" />
+  <Project Path="HotelSolaris.Web/HotelSolaris.Web.vbproj" Id="cd8e53d2-b177-494b-ae08-1ceef98e43d7" />
+</Solution>

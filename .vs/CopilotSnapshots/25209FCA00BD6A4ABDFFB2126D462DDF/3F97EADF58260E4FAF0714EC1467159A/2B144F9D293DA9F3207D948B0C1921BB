@@ -1,0 +1,104 @@
+﻿from __future__ import annotations
+
+import os
+from pathlib import Path
+from typing import Iterator
+
+import pytest
+from dotenv import load_dotenv
+from selenium import webdriver
+from selenium.webdriver.chrome.options import Options as ChromeOptions
+from selenium.webdriver.edge.options import Options as EdgeOptions
+from selenium.webdriver.remote.webdriver import WebDriver
+
+from db.database import restore_database
+from pages.login_page import LoginPage
+
+
+ROOT_DIR = Path(__file__).resolve().parent
+load_dotenv(ROOT_DIR / ".env")
+
+
+def _required_setting(name: str) -> str:
+	value = os.getenv(name, "").strip()
+	if not value:
+		raise pytest.UsageError(f"Falta configurar {name} en el archivo .env")
+	return value
+
+
+def _as_bool(value: str, default: bool = False) -> bool:
+	if not value:
+		return default
+	return value.strip().lower() in {"1", "true", "yes", "si", "sí"}
+
+
+def _chrome_driver(headless: bool) -> WebDriver:
+	options = ChromeOptions()
+	if headless:
+		options.add_argument("--headless=new")
+	options.add_argument("--window-size=1440,1000")
+	options.add_argument("--disable-notifications")
+	return webdriver.Chrome(options=options)
+
+
+def _edge_driver(headless: bool) -> WebDriver:
+	options = EdgeOptions()
+	if headless:
+		options.add_argument("--headless=new")
+	options.add_argument("--window-size=1440,1000")
+	options.add_argument("--disable-notifications")
+	return webdriver.Edge(options=options)
+
+
+def _create_driver(browser: str, headless: bool) -> WebDriver:
+	browser = browser.lower().strip()
+	if browser == "chrome":
+		return _chrome_driver(headless)
+	if browser == "edge":
+		return _edge_driver(headless)
+	if browser != "auto":
+		raise pytest.UsageError("BROWSER debe ser auto, chrome o edge")
+
+	errors: list[str] = []
+	for name, factory in (("Chrome", _chrome_driver), ("Edge", _edge_driver)):
+		try:
+			return factory(headless)
+		except Exception as exc:
+			errors.append(f"{name}: {exc}")
+	raise pytest.UsageError(
+		"No se pudo iniciar Chrome ni Edge mediante Selenium Manager. "
+		+ " | ".join(errors)
+	)
+
+
+@pytest.fixture
+def app_url() -> str:
+	return _required_setting("APP_URL")
+
+
+@pytest.fixture
+def driver() -> Iterator[WebDriver]:
+	browser = os.getenv("BROWSER", "auto")
+	headless = _as_bool(os.getenv("HEADLESS", "false"))
+	browser_driver = _create_driver(browser, headless)
+	yield browser_driver
+	browser_driver.quit()
+
+
+@pytest.fixture
+def login_recepcion(driver: WebDriver, app_url: str) -> WebDriver:
+	username = _required_setting("TEST_USERNAME")
+	password = _required_setting("TEST_PASSWORD")
+	login_page = LoginPage(driver, app_url)
+	login_page.load()
+	login_page.login(username, password)
+	if not login_page.is_logged_in():
+		message = login_page.error_message()
+		raise AssertionError(f"No se pudo iniciar sesión como recepción. {message}")
+	return driver
+
+
+@pytest.fixture
+def bd_limpia() -> None:
+	"""Restaura la base de pruebas antes de un escenario que modifica datos."""
+	restore_database()

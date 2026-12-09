@@ -1,0 +1,654 @@
+﻿<%@ Page Language="vb" AutoEventWireup="false" CodeBehind="Dashboard.aspx.vb" Inherits="HotelSolaris.Web.Dashboard" ResponseEncoding="utf-8" %>
+
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es">
+<head runat="server">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Hotel Solaris | Inicio</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+        :root {
+            --sidebar: #08233f;
+            --sidebar-2: #061b32;
+            --active: #1f74d8;
+            --blue: #2563eb;
+            --green: #22c55e;
+            --orange: #f59e0b;
+            --purple: #8b5cf6;
+            --red: #ef4444;
+            --text: #101828;
+            --muted: #64748b;
+            --line: #e4eaf2;
+            --bg: #f4f7fb;
+            --card: #ffffff;
+        }
+
+        * { box-sizing: border-box; }
+        html, body { min-height: 100%; margin: 0; }
+
+        body {
+            font-family: 'Plus Jakarta Sans', 'Segoe UI', Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+        }
+
+        form { min-height: 100vh; }
+
+        .app {
+            min-height: 100vh;
+            display: grid;
+            grid-template-columns: 292px minmax(0, 1fr);
+        }
+
+        .sidebar {
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            padding: 16px 16px;
+            background: linear-gradient(180deg, var(--sidebar), var(--sidebar-2));
+            color: #fff;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 6px 12px 16px;
+            border-bottom: 1px solid rgba(255,255,255,.14);
+        }
+
+        .brand-logo {
+            width: 76px;
+            height: 68px;
+            object-fit: contain;
+            flex: 0 0 auto;
+            filter: brightness(0) invert(1);
+        }
+
+        .brand-title {
+            font-size: 19px;
+            line-height: 1.05;
+            font-weight: 800;
+            letter-spacing: 0;
+            color: #fff;
+        }
+
+        .nav-title {
+            padding: 18px 12px 9px;
+            color: #b7c8dc;
+            font-size: 13px;
+            font-weight: 800;
+            text-transform: uppercase;
+        }
+
+        .nav-list {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .nav-link,
+        .logout-button {
+            width: 100%;
+            min-height: 39px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border: 0;
+            border-radius: 8px;
+            padding: 0 14px;
+            background: transparent;
+            color: #e1ecf8;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 800;
+            text-align: left;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .nav-link svg,
+        .logout-button svg {
+            width: 23px;
+            height: 23px;
+            flex: 0 0 auto;
+            display: block;
+            overflow: visible;
+            stroke-width: 2.2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .nav-link.active,
+        .nav-link:hover {
+            background: var(--active);
+            color: #fff;
+        }
+
+        .logout-button {
+            color: #fca5a5;
+        }
+
+        .logout-button:hover {
+            background: rgba(239, 68, 68, .15);
+            color: #fecaca;
+        }
+
+        .sidebar-footer {
+            margin-top: auto;
+            padding-top: 12px;
+        }
+
+        .user-mini {
+            display: grid;
+            grid-template-columns: 46px 1fr;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 12px;
+            border-top: 1px solid rgba(255,255,255,.14);
+        }
+
+        .avatar {
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            background: linear-gradient(135deg, #2563eb, #0f766e);
+            color: #fff;
+        }
+
+        .avatar svg {
+            width: 26px;
+            height: 26px;
+            display: block;
+            overflow: visible;
+            stroke-width: 2.2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .user-name {
+            display: block;
+            color: #fff;
+            font-size: 14px;
+            font-weight: 800;
+            line-height: 1.2;
+        }
+
+        .user-role {
+            display: block;
+            margin-top: 2px;
+            color: #bfd0e2;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .main {
+            min-width: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .topbar {
+            height: 68px;
+            flex: 0 0 68px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 24px;
+            background: #fff;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .topbar h1 {
+            margin: 0;
+            font-size: 19px;
+            font-weight: 800;
+            letter-spacing: 0;
+        }
+
+        .datebox {
+            color: #24324a;
+            font-size: 16px;
+            font-weight: 800;
+            line-height: 1;
+        }
+
+        .content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            padding: 10px 24px 20px;
+        }
+
+        .error {
+            display: block;
+            margin-bottom: 14px;
+            color: #b42318;
+            font-size: 14px;
+            font-weight: 800;
+        }
+
+        .metric-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(190px, 1fr));
+            gap: 14px;
+            margin-bottom: 14px;
+        }
+
+        .metric-card,
+        .panel {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            box-shadow: 0 10px 26px rgba(15, 32, 54, .05);
+        }
+
+        .metric-card {
+            min-height: 112px;
+            display: grid;
+            grid-template-columns: 58px 1fr;
+            gap: 13px;
+            padding: 16px 16px 13px;
+        }
+
+        .metric-card > div:last-child {
+            min-height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .metric-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: 11px;
+            display: grid;
+            place-items: center;
+            color: #fff;
+        }
+
+        .metric-icon svg {
+            width: 30px;
+            height: 30px;
+            display: block;
+            overflow: visible;
+            stroke-width: 2.2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .metric-card h2 {
+            margin: 0 0 8px;
+            color: #26364d;
+            font-size: 13px;
+            font-weight: 800;
+        }
+
+        .metric-value {
+            color: #0f172a;
+            font-size: 27px;
+            font-weight: 800;
+            line-height: 1;
+        }
+
+        .metric-sub {
+            margin-top: 6px;
+            color: var(--muted);
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .metric-link,
+        .panel-action {
+            color: #0b63ce;
+            font-size: 12px;
+            font-weight: 800;
+            text-decoration: none;
+        }
+
+        .metric-link {
+            display: block;
+            margin-top: auto;
+            margin-left: -71px;
+            width: calc(100% + 71px);
+            padding-top: 12px;
+            border-top: 1px solid #edf1f6;
+            text-align: left;
+        }
+
+        .metric-card:nth-child(4) .metric-link {
+            color: var(--orange);
+        }
+
+        .metric-sub + .metric-link {
+            margin-top: 8px;
+        }
+
+        .dashboard-grid {
+            flex: 1;
+            display: grid;
+            grid-template-columns: minmax(0, 1.62fr) minmax(360px, 1fr);
+            gap: 14px;
+            align-items: stretch;
+        }
+
+        .side-stack {
+            display: grid;
+            grid-template-rows: 1.08fr .92fr;
+            gap: 14px;
+        }
+
+        .panel {
+            padding: 16px;
+        }
+
+        .reservations-panel {
+            min-height: 100%;
+        }
+
+        .reservations-panel .table-wrap {
+            min-height: calc(100% - 38px);
+        }
+
+        .panel-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .panel h2 {
+            margin: 0;
+            font-size: 16px;
+            font-weight: 800;
+            color: #101828;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+
+        th {
+            padding: 9px 9px;
+            border-bottom: 1px solid var(--line);
+            color: #536175;
+            text-align: left;
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        td {
+            padding: 10px 9px;
+            border-bottom: 1px solid #edf1f6;
+            color: #273244;
+            font-weight: 700;
+        }
+
+        .badge {
+            min-width: 92px;
+            display: inline-flex;
+            justify-content: center;
+            padding: 6px 10px;
+            border-radius: 7px;
+            font-size: 11px;
+            font-weight: 800;
+        }
+
+        .badge.confirmada { background: #dcfce7; color: #15803d; }
+        .badge.pendiente { background: #fff7d6; color: #a16207; }
+        .badge.curso { background: #dbeafe; color: #1d4ed8; }
+        .badge.cancelada { background: #fee2e2; color: #b91c1c; }
+        .badge.finalizada { background: #eef2f7; color: #526071; }
+
+        .room-state-layout {
+            display: grid;
+            grid-template-columns: 150px 1fr;
+            gap: 16px;
+            align-items: center;
+        }
+
+        .donut {
+            width: 142px;
+            height: 142px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            margin: 0 auto;
+        }
+
+        .donut-core {
+            width: 74px;
+            height: 74px;
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: #fff;
+            text-align: center;
+            color: #64748b;
+            font-size: 12px;
+            font-weight: 800;
+            line-height: 1.05;
+            box-shadow: inset 0 0 0 1px #edf2f7;
+        }
+
+        .donut-core strong {
+            display: block;
+            margin-top: 6px;
+            color: #0f172a;
+            font-size: 22px;
+            line-height: 1;
+        }
+
+        .state-row {
+            display: grid;
+            grid-template-columns: 10px 1fr auto;
+            align-items: center;
+            gap: 10px;
+            padding: 5px 0;
+            color: #26364d;
+            font-size: 13px;
+            font-weight: 800;
+        }
+
+        .state-row strong {
+            color: #101828;
+            font-size: 12px;
+        }
+
+        .dot {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+        }
+
+        .activity-item {
+            display: grid;
+            grid-template-columns: 8px minmax(0, 1fr) auto;
+            gap: 11px;
+            align-items: center;
+            padding: 8px 0;
+            border-bottom: 1px solid #edf1f6;
+            color: #26364d;
+            font-size: 13px;
+            font-weight: 750;
+        }
+
+        .activity-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--active);
+        }
+
+        .activity-time {
+            color: #7b8798;
+            font-size: 12px;
+            white-space: nowrap;
+        }
+
+        .empty,
+        .empty-cell {
+            color: var(--muted);
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .empty-cell {
+            height: 260px;
+            padding: 0 10px;
+            border-bottom: 0;
+            text-align: center;
+        }
+
+        .empty-state {
+            min-height: 260px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .empty-state svg {
+            width: 40px;
+            height: 40px;
+            color: #94a3b8;
+            flex: 0 0 auto;
+        }
+
+        .empty-state span {
+            font-size: 15px;
+            font-weight: 800;
+        }
+
+        @media (max-width: 1180px) {
+            .app { grid-template-columns: 1fr; }
+            .sidebar { min-height: auto; }
+            .metric-grid { grid-template-columns: repeat(2, minmax(190px, 1fr)); }
+            .dashboard-grid { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 720px) {
+            .content,
+            .topbar { padding-left: 16px; padding-right: 16px; }
+            .metric-grid { grid-template-columns: 1fr; }
+            .room-state-layout { grid-template-columns: 1fr; }
+            table { min-width: 680px; }
+            .table-wrap { overflow-x: auto; }
+        }
+    </style>
+</head>
+<body>
+    <form id="form1" runat="server">
+        <div class="app">
+            <aside class="sidebar">
+                <div class="brand">
+                    <img class="brand-logo" src="../../Content/img/hotel-solaris-logo-login.png" alt="Hotel Solaris" />
+                    <div class="brand-title">HOTEL SOLARIS</div>
+                </div>
+
+                <div class="nav-title">Menú principal</div>
+                <nav class="nav-list" aria-label="Menú principal">
+                    <a class="nav-link active" href="Dashboard.aspx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="4" y="4" width="6" height="6" rx="1.5" /><rect x="14" y="4" width="6" height="6" rx="1.5" /><rect x="4" y="14" width="6" height="6" rx="1.5" /><rect x="14" y="14" width="6" height="6" rx="1.5" /></svg>Dashboard</a>
+                    <a class="nav-link" href="../Clientes/GestionClientes.aspx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="8" r="4" /><path d="M5 21a7 7 0 0 1 14 0" /></svg>Clientes</a>
+                    <a class="nav-link" href="../Habitaciones/GestionHabitaciones.aspx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 19V9" /><path d="M21 19v-6a3 3 0 0 0-3-3H9" /><path d="M3 13h18" /><path d="M7 13V9h2" /><path d="M3 19h18" /></svg>Habitaciones</a>
+                    <a class="nav-link" href="../Reservas/ConsultarReservas.aspx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="4" y="5" width="16" height="16" rx="2" /><path d="M8 3v4" /><path d="M16 3v4" /><path d="M4 10h16" /></svg>Reservas</a>
+                    <a class="nav-link" href="../Operaciones/CheckIn.aspx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="4" y="4" width="16" height="16" rx="2.5" /><path d="m8 12 3 3 5-6" /></svg>Check-In / Check-Out</a>
+                    <a class="nav-link" href="../Pagos/RegistrarPago.aspx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="6" width="18" height="12" rx="2" /><path d="M3 11h18" /><path d="M7 15h4" /></svg>Pagos</a>
+                    <a class="nav-link" href="../Consultas/ConsultaDisponibilidad.aspx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="11" cy="11" r="7" /><path d="m20 20-4-4" /></svg>Consultas</a>
+                    <a class="nav-link" href="../Reportes/ReporteOcupacion.aspx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 19h16" /><path d="M7 16v-5" /><path d="M12 16V7" /><path d="M17 16v-3" /></svg>Reportes</a>
+                    <a class="nav-link" href="../Seguridad/RegistroUsuario.aspx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="10" cy="8" r="4" /><path d="M4 21a6 6 0 0 1 12 0" /><path d="M19 8v6" /><path d="M22 11h-6" /></svg>Usuarios</a>
+                    
+                </nav>
+
+                <div class="sidebar-footer">
+                    <div class="user-mini">
+                        <div class="avatar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="8" r="4" /><path d="M5 21a7 7 0 0 1 14 0" /></svg></div>
+                        <div>
+                            <span class="user-name"><asp:Literal ID="ltlNombreUsuario" runat="server" /></span>
+                            <span class="user-role"><asp:Literal ID="ltlRol" runat="server" /></span>
+                        </div>
+                    </div>
+                    <asp:LinkButton ID="btnCerrarSesion" runat="server" CssClass="logout-button" OnClick="BtnCerrarSesion_Click"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M9.5 19.5H6a2 2 0 0 1-2-2v-11a2 2 0 0 1 2-2h3.5" /><path d="M15.5 16.5 20 12l-4.5-4.5" /><path d="M20 12H9.5" /></svg>Cerrar sesión</asp:LinkButton>
+                </div>
+            </aside>
+
+            <main class="main">
+                <header class="topbar">
+                    <h1>Dashboard</h1>
+                    <div class="datebox"><asp:Literal ID="ltlFechaActual" runat="server" /></div>
+                </header>
+
+                <section class="content">
+                    <asp:Label ID="lblError" runat="server" CssClass="error" />
+
+                    <div class="metric-grid">
+                        <article class="metric-card">
+                            <div class="metric-icon" style="background: var(--blue);"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 19V9" /><path d="M21 19v-6a3 3 0 0 0-3-3H9" /><path d="M3 13h18" /><path d="M7 13V9h2" /><path d="M3 19h18" /></svg></div>
+                            <div><h2>Habitaciones disponibles</h2><div class="metric-value"><asp:Literal ID="ltlDisponibles" runat="server" /></div><div class="metric-sub">de <asp:Literal ID="ltlTotalHabitaciones" runat="server" /> habitaciones</div><a class="metric-link" href="../Habitaciones/GestionHabitaciones.aspx">Ver habitaciones</a></div>
+                        </article>
+                        <article class="metric-card">
+                            <div class="metric-icon" style="background: var(--green);"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="4" y="5" width="16" height="16" rx="2" /><path d="M8 3v4" /><path d="M16 3v4" /><path d="M4 10h16" /><path d="m9 16 2 2 4-5" /></svg></div>
+                            <div><h2>Reservas hoy</h2><div class="metric-value"><asp:Literal ID="ltlReservasHoy" runat="server" /></div><a class="metric-link" href="../Reservas/ConsultarReservas.aspx">Ver reservas</a></div>
+                        </article>
+                        <article class="metric-card">
+                            <div class="metric-icon" style="background: var(--purple);"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="9" cy="8" r="3.5" /><path d="M3.5 20a5.5 5.5 0 0 1 11 0" /><path d="m15.5 13.5 2 2 4-5" /></svg></div>
+                            <div><h2>Check-In hoy</h2><div class="metric-value"><asp:Literal ID="ltlCheckInsHoy" runat="server" /></div><a class="metric-link" href="../Operaciones/CheckIn.aspx">Ver Check-In</a></div>
+                        </article>
+                        <article class="metric-card">
+                            <div class="metric-icon" style="background: var(--orange);"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 4v16" /><path d="M17 7.5h-6.5a2.5 2.5 0 0 0 0 5H14a2.5 2.5 0 0 1 0 5H7" /></svg></div>
+                            <div><h2>Ingresos de esta semana</h2><div class="metric-value"><asp:Literal ID="ltlIngresosHoy" runat="server" /></div><a class="metric-link" href="../Pagos/RegistrarPago.aspx">Ver pagos</a></div>
+                        </article>
+                    </div>
+
+                    <div class="dashboard-grid">
+                        <section class="panel reservations-panel">
+                            <div class="panel-head">
+                                <h2>Reservas próximas</h2>
+                                <a class="panel-action" href="../Reservas/ConsultarReservas.aspx">Ver todas</a>
+                            </div>
+                            <div class="table-wrap">
+                                <table>
+                                    <thead><tr><th>ID</th><th>Cliente</th><th>Habitación</th><th>Entrada</th><th>Salida</th><th>Estado</th></tr></thead>
+                                    <tbody><asp:Literal ID="ltlReservas" runat="server" /></tbody>
+                                </table>
+                            </div>
+                        </section>
+
+                        <div class="side-stack">
+                            <section class="panel">
+                                <div class="panel-head">
+                                    <h2>Habitaciones por estado</h2>
+                                </div>
+                                <div class="room-state-layout">
+                                    <div id="donutChart" runat="server" class="donut"><div class="donut-core">Total<strong><asp:Literal ID="ltlTotalDonut" runat="server" /></strong></div></div>
+                                    <div><asp:Literal ID="ltlEstadosHabitacion" runat="server" /></div>
+                                </div>
+                            </section>
+
+                            <section class="panel">
+                                <div class="panel-head">
+                                    <h2>Actividad reciente</h2>
+                                    <a class="panel-action" href="#">Ver toda la actividad</a>
+                                </div>
+                                <asp:Literal ID="ltlActividad" runat="server" />
+                            </section>
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </form>
+</body>
+</html>

@@ -1,0 +1,238 @@
+﻿<%@ Page Language="vb" AutoEventWireup="false" CodeBehind="GestionClientes.aspx.vb" Inherits="HotelSolaris.Web.GestionClientes" ResponseEncoding="utf-8" %>
+
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es">
+<head runat="server">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Hotel Solaris | Clientes</title>
+    <link href="../../Content/confirmacion-modal.css" rel="stylesheet" />
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+        :root {
+            --sidebar: #08233f;
+            --sidebar-2: #061b32;
+            --active: #1f74d8;
+            --blue: #2563eb;
+            --red: #ef4444;
+            --text: #101828;
+            --muted: #64748b;
+            --line: #e4eaf2;
+            --bg: #f4f7fb;
+            --card: #ffffff;
+        }
+
+        * { box-sizing: border-box; }
+        html, body { min-height: 100%; margin: 0; }
+        body { font-family: 'Plus Jakarta Sans', 'Segoe UI', Arial, sans-serif; background: var(--bg); color: var(--text); }
+        form { min-height: 100vh; }
+
+        .app { min-height: 100vh; display: grid; grid-template-columns: 292px minmax(0, 1fr); }
+        .sidebar { position: sticky; top: 0; height: 100vh; min-height: 100vh; display: flex; flex-direction: column; padding: 16px; background: linear-gradient(180deg, var(--sidebar), var(--sidebar-2)); color: #fff; }
+        .brand { display: flex; align-items: center; gap: 15px; padding: 6px 12px 16px; border-bottom: 1px solid rgba(255,255,255,.14); }
+        .brand-logo { width: 76px; height: 68px; object-fit: contain; flex: 0 0 auto; filter: brightness(0) invert(1); }
+        .brand-title { font-size: 19px; line-height: 1.05; font-weight: 800; color: #fff; }
+        .nav-title { padding: 18px 12px 9px; color: #b7c8dc; font-size: 13px; font-weight: 800; text-transform: uppercase; }
+        .nav-list { display: flex; flex-direction: column; gap: 5px; }
+
+        .nav-link,
+        .logout-button {
+            width: 100%;
+            min-height: 39px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border: 0;
+            border-radius: 8px;
+            padding: 0 14px;
+            background: transparent;
+            color: #e1ecf8;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 800;
+            text-align: left;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .nav-link svg,
+        .logout-button svg {
+            width: 23px;
+            height: 23px;
+            flex: 0 0 auto;
+            display: block;
+            overflow: visible;
+            stroke-width: 2.2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .nav-link.active,
+        .nav-link:hover { background: var(--active); color: #fff; }
+        .logout-button { color: #fca5a5; }
+        .logout-button:hover { background: rgba(239, 68, 68, .15); color: #fecaca; }
+        .sidebar-footer { margin-top: auto; padding-top: 12px; }
+        .user-mini { display: grid; grid-template-columns: 46px 1fr; align-items: center; gap: 12px; padding: 10px 12px; border-top: 1px solid rgba(255,255,255,.14); }
+        .avatar { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; background: linear-gradient(135deg, #2563eb, #0f766e); color: #fff; }
+        .avatar svg { width: 26px; height: 26px; display: block; overflow: visible; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+        .user-name { display: block; color: #fff; font-size: 14px; font-weight: 800; line-height: 1.2; }
+        .user-role { display: block; margin-top: 2px; color: #bfd0e2; font-size: 12px; font-weight: 700; }
+
+        .main { min-width: 0; min-height: 100vh; display: flex; flex-direction: column; }
+        .topbar { height: 68px; flex: 0 0 68px; display: flex; align-items: center; justify-content: space-between; padding: 0 30px; background: #fff; border-bottom: 1px solid var(--line); }
+        .topbar h1 { margin: 0; font-size: 19px; font-weight: 800; }
+        .new-button { min-height: 40px; display: inline-flex; align-items: center; gap: 9px; padding: 0 16px; border-radius: 7px; background: var(--blue); color: #fff; font-size: 13px; font-weight: 800; text-decoration: none; box-shadow: 0 8px 18px rgba(37, 99, 235, .2); }
+        .new-button svg,
+        .search-box svg,
+        .action-link svg { stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+        .content { flex: 1; padding: 18px 30px 24px; }
+        .clients-panel { min-height: calc(100vh - 110px); background: var(--card); border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 10px 26px rgba(15, 32, 54, .05); padding: 18px 20px; }
+        .tools-row { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 16px; }
+        .search-box { width: min(370px, 100%); min-height: 42px; display: flex; align-items: center; gap: 11px; padding: 0 13px; border: 1px solid var(--line); border-radius: 4px; background: #fff; color: #7b8798; }
+        .search-box svg { width: 19px; height: 19px; }
+        .search-box input { width: 100%; border: 0; outline: 0; font: inherit; font-size: 13px; font-weight: 600; color: #26364d; }
+        .search-box input::placeholder { color: #98a2b3; }
+        .error { display: block; margin-bottom: 14px; color: #b42318; font-size: 13px; font-weight: 800; }
+        .table-wrap { overflow-x: auto; }
+        table { width: 100%; min-width: 850px; border-collapse: collapse; font-size: 13px; }
+        th { padding: 13px 12px; border-bottom: 1px solid var(--line); color: #536175; text-align: left; font-size: 12px; font-weight: 800; }
+        td { padding: 13px 12px; border-bottom: 1px solid #edf1f6; color: #273244; font-weight: 700; vertical-align: middle; }
+        .client-id { color: #40516b; font-weight: 800; }
+        .actions { display: flex; align-items: center; gap: 8px; }
+        .action-link { width: 30px; height: 30px; display: inline-grid; place-items: center; border-radius: 7px; color: #64748b; text-decoration: none; }
+        .action-link:hover { background: #eef5ff; color: var(--blue); }
+        .action-link.delete:hover { background: #fff1f2; color: var(--red); }
+        .table-footer { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-top: 16px; color: var(--muted); font-size: 12px; font-weight: 700; }
+        .pager { display: flex; align-items: center; gap: 6px; }
+        .pager span,
+        .pager a { width: 30px; height: 30px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 7px; color: #526071; text-decoration: none; background: #fff; }
+        .pager svg { width: 16px; height: 16px; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+        .pager .active-page { background: #eef5ff; color: var(--blue); font-weight: 800; }
+        .pager a.disabled { opacity: .45; pointer-events: none; }
+        .empty-row td { padding: 52px 12px; text-align: center; color: var(--muted); font-weight: 800; }
+
+        @media (max-width: 1180px) {
+            .app { grid-template-columns: 1fr; }
+            .sidebar { min-height: auto; }
+            .clients-panel { min-height: auto; }
+        }
+
+        @media (max-width: 720px) {
+            .topbar,
+            .content { padding-left: 16px; padding-right: 16px; }
+            .tools-row,
+            .table-footer { align-items: flex-start; flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+    <form id="form1" runat="server">
+        <div class="app">
+            <aside class="sidebar">
+                <div class="brand">
+                    <img class="brand-logo" src="../../Content/img/hotel-solaris-logo-login.png" alt="Hotel Solaris" />
+                    <div class="brand-title">HOTEL SOLARIS</div>
+                </div>
+
+                <div class="nav-title">Menú principal</div>
+                <nav class="nav-list" aria-label="Menú principal">
+                    <a class="nav-link" href="../Dashboard/Dashboard.aspx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="4" y="4" width="6" height="6" rx="1.5" /><rect x="14" y="4" width="6" height="6" rx="1.5" /><rect x="4" y="14" width="6" height="6" rx="1.5" /><rect x="14" y="14" width="6" height="6" rx="1.5" /></svg>Dashboard</a>
+                    <a class="nav-link active" href="GestionClientes.aspx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="8" r="4" /><path d="M5 21a7 7 0 0 1 14 0" /></svg>Clientes</a>
+                    <a class="nav-link" href="../Habitaciones/GestionHabitaciones.aspx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 19V9" /><path d="M21 19v-6a3 3 0 0 0-3-3H9" /><path d="M3 13h18" /><path d="M7 13V9h2" /><path d="M3 19h18" /></svg>Habitaciones</a>
+                    <a class="nav-link" href="../Reservas/ConsultarReservas.aspx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="4" y="5" width="16" height="16" rx="2" /><path d="M8 3v4" /><path d="M16 3v4" /><path d="M4 10h16" /></svg>Reservas</a>
+                    <a class="nav-link" href="../Operaciones/CheckIn.aspx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="4" y="4" width="16" height="16" rx="2.5" /><path d="m8 12 3 3 5-6" /></svg>Check-In / Check-Out</a>
+                    <a class="nav-link" href="../Pagos/RegistrarPago.aspx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="6" width="18" height="12" rx="2" /><path d="M3 11h18" /><path d="M7 15h4" /></svg>Pagos</a>
+                    <a class="nav-link" href="../Consultas/ConsultaDisponibilidad.aspx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="11" cy="11" r="7" /><path d="m20 20-4-4" /></svg>Consultas</a>
+                    <a class="nav-link" href="../Reportes/ReporteOcupacion.aspx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 19h16" /><path d="M7 16v-5" /><path d="M12 16V7" /><path d="M17 16v-3" /></svg>Reportes</a>
+                    <a class="nav-link" href="../Seguridad/RegistroUsuario.aspx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="10" cy="8" r="4" /><path d="M4 21a6 6 0 0 1 12 0" /><path d="M19 8v6" /><path d="M22 11h-6" /></svg>Usuarios</a>
+                    
+                </nav>
+
+                <div class="sidebar-footer">
+                    <div class="user-mini">
+                        <div class="avatar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="8" r="4" /><path d="M5 21a7 7 0 0 1 14 0" /></svg></div>
+                        <div>
+                            <span class="user-name"><asp:Literal ID="ltlNombreUsuario" runat="server" /></span>
+                            <span class="user-role"><asp:Literal ID="ltlRol" runat="server" /></span>
+                        </div>
+                    </div>
+                    <asp:LinkButton ID="btnCerrarSesion" runat="server" CssClass="logout-button" OnClick="BtnCerrarSesion_Click"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M9.5 19.5H6a2 2 0 0 1-2-2v-11a2 2 0 0 1 2-2h3.5" /><path d="M15.5 16.5 20 12l-4.5-4.5" /><path d="M20 12H9.5" /></svg>Cerrar sesión</asp:LinkButton>
+                </div>
+            </aside>
+
+            <main class="main">
+                <header class="topbar">
+                    <h1>Clientes</h1>
+                    <a class="new-button" href="NuevoCliente.aspx"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 5v14" /><path d="M5 12h14" /></svg>Nuevo cliente</a>
+                </header>
+
+                <section class="content">
+                    <section class="clients-panel">
+                        <asp:Label ID="lblError" runat="server" CssClass="error" />
+                        <asp:HiddenField ID="hdnClienteEliminar" runat="server" />
+                        <asp:LinkButton ID="btnEliminarCliente" runat="server" OnClick="BtnEliminarCliente_Click" Style="display:none" />
+
+                        <div class="tools-row">
+                            <label class="search-box">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="11" cy="11" r="7" /><path d="m20 20-4-4" /></svg>
+                                <input id="txtBuscarCliente" type="search" placeholder="Buscar cliente..." onkeyup="filtrarClientes()" />
+                            </label>
+                        </div>
+
+                        <div class="table-wrap">
+                            <table id="tablaClientes" data-page-size="7" data-summary-target="resumenClientes" data-item-label="clientes">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Nombre</th>
+                                        <th>Documento</th>
+                                        <th>Teléfono</th>
+                                        <th>Correo</th>
+                                        <th>Acciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <asp:Literal ID="ltlClientes" runat="server" />
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div class="table-footer">
+                            <span id="resumenClientes"><asp:Literal ID="ltlResumenClientes" runat="server" /></span>
+                            <div class="pager" aria-label="Paginación">
+                                <a href="#" aria-label="Página anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="m15 18-6-6 6-6" /></svg></a><span class="active-page">1</span><a href="#" aria-label="Página siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="m9 18 6-6-6-6" /></svg></a>
+                            </div>
+                        </div>
+                    </section>
+                </section>
+            </main>
+        </div>
+    </form>
+
+    <script src="../../Scripts/confirmacion-modal.js"></script>
+    <script src="../../Scripts/lista-paginacion.js"></script>
+    <script>
+        function filtrarClientes() {
+            var filtro = document.getElementById('txtBuscarCliente').value.toLowerCase();
+            HotelSolarisPagination.setFilter('tablaClientes', function (fila) {
+                return fila.textContent.toLowerCase().indexOf(filtro) >= 0;
+            });
+        }
+
+        function confirmarEliminarCliente(idCliente, nombreCliente) {
+            HotelSolarisConfirm.open({
+                title: 'Eliminar cliente',
+                message: '¿Desea eliminar este cliente?',
+                itemName: nombreCliente,
+                confirmText: 'Eliminar',
+                onConfirm: function () {
+                    document.getElementById('<%= hdnClienteEliminar.ClientID %>').value = idCliente;
+                    __doPostBack('<%= btnEliminarCliente.UniqueID %>', '');
+                }
+            });
+            return false;
+        }
+    </script>
+</body>
+</html>

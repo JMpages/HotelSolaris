@@ -1,0 +1,129 @@
+.solaris-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(8, 35, 63, .34);
+}
+
+.solaris-modal-backdrop.visible {
+    display: flex;
+}
+
+.solaris-modal {
+    width: min(440px, 100%);
+    border: 1px solid #e4eaf2;
+    border-radius: 8px;
+    background: #fff;
+    box-shadow: 0 24px 58px rgba(15, 32, 54, .24);
+    color: #101828;
+    overflow: hidden;
+}
+
+.solaris-modal-head {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 22px 24px 10px;
+}
+
+.solaris-modal-icon {
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    border-radius: 8px;
+    background: #fff1f2;
+    color: #ef4444;
+    flex: 0 0 auto;
+}
+
+.solaris-modal-icon svg {
+    width: 22px;
+    height: 22px;
+    stroke-width: 2.3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.solaris-modal-title {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 800;
+}
+
+.solaris-modal-body {
+    padding: 0 24px 22px;
+}
+
+.solaris-modal-message {
+    margin: 0;
+    color: #526071;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.6;
+}
+
+.solaris-modal-name {
+    display: block;
+    margin-top: 10px;
+    padding: 11px 12px;
+    border: 1px solid #e4eaf2;
+    border-radius: 7px;
+    background: #f8fafc;
+    color: #101828;
+    font-weight: 800;
+    word-break: break-word;
+}
+
+.solaris-modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    padding: 16px 24px 22px;
+    border-top: 1px solid #edf1f6;
+    background: #fbfdff;
+}
+
+.solaris-modal-button {
+    min-height: 39px;
+    border: 0;
+    border-radius: 7px;
+    padding: 0 16px;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.solaris-modal-cancel {
+    background: #eef2f7;
+    color: #40516b;
+}
+
+.solaris-modal-cancel:hover {
+    background: #e2e8f0;
+}
+
+.solaris-modal-confirm {
+    background: #ef4444;
+    color: #fff;
+    box-shadow: 0 8px 18px rgba(239, 68, 68, .2);
+}
+
+.solaris-modal-confirm:hover {
+    background: #dc2626;
+}
+
+@media (max-width: 520px) {
+    .solaris-modal-actions {
+        flex-direction: column-reverse;
+    }
+
+    .solaris-modal-button {
+        width: 100%;
+    }
+}

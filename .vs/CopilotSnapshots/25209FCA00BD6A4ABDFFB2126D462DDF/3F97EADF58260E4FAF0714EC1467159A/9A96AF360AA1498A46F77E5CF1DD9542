@@ -1,0 +1,22 @@
+﻿-- Plantilla de datos semilla para las pruebas del caso de uso Crear reserva.
+--
+-- Este archivo todavía no ejecuta cambios. Antes de completarlo se deben
+-- confirmar los identificadores y restricciones del entorno MySQL de pruebas.
+-- No ejecutar sobre una base de datos con información real.
+--
+-- Base esperada: sistema_hotelero
+--
+-- Datos que deberá dejar disponibles:
+-- 1. Un usuario con rol Recepcionista para iniciar sesión.
+-- 2. Un cliente activo.
+-- 3. Una habitación disponible con capacidad conocida.
+-- 4. Una habitación ocupada.
+-- 5. Una habitación en mantenimiento.
+-- 6. Habitaciones con distintas capacidades para probar C, C+1, C+2 y C+3.
+-- 7. Estados de reserva Pendiente, Confirmada, Cancelada, En curso y Finalizada.
+-- 8. Al menos dos servicios activos.
+-- 9. Una reserva activa para validar el solapamiento de fechas.
+--
+-- La restauración efectiva se implementará después de confirmar si se debe:
+-- - recrear toda la base de datos, o
+-- - limpiar únicamente las reservas creadas por las pruebas.
