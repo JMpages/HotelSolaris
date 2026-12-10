@@ -1,5 +1,6 @@
 # Entornos virtuales
 .venv/
+.venv3119/
 venv/
 env/
 
@@ -19,12 +20,29 @@ __pycache__/
 .coverage
 htmlcov/
 
-# Reportes y evidencias generadas
+# Reportes temporales: conservar solo los resultados verificados para entrega.
 reports/*.html
 reports/*.xml
+reports/re_ejecuciones/
+!reports/ciclo1.xml
+!reports/ciclo2.xml
+!reports/ciclo1_pago.html
+!reports/ciclo1_pago.xml
+!reports/ciclo2_pago.html
+!reports/ciclo2_pago.xml
+!reports/resumen_jonathanb.csv
+
+# Capturas temporales: versionar solo los fallos confirmados del ciclo 1.
 screenshots/*
-!reports/.gitkeep
-!screenshots/.gitkeep
+!screenshots/test_crear_reserva_jonathanb_21_30_test_tc_res_21_un_huesped_ciclo1.png
+!screenshots/test_crear_reserva_jonathanb_21_30_test_tc_res_22_huespedes_igual_a_capacidad_ciclo1.png
+!screenshots/test_crear_reserva_jonathanb_21_30_test_tc_res_23_un_huesped_extra_muestra_recargo_ciclo1.png
+!screenshots/test_crear_reserva_jonathanb_21_30_test_tc_res_24_dos_huespedes_extra_durante_dos_noches_ciclo1.png
+!screenshots/test_registrar_pago_jonathanb_test_tc_pag_01_registrar_abono_parcial_ciclo1.png
+!screenshots/test_registrar_pago_jonathanb_test_tc_pag_07_reserva_no_seleccionada_muestra_validacion_ciclo1.png
+!screenshots/test_registrar_pago_jonathanb_test_tc_pag_08_rechazar_montos_invalidos_y_metodo_ausente_ciclo1.png
+!screenshots/test_registrar_pago_jonathanb_test_tc_pag_09_rechazar_excedente_sin_justificacion_ciclo1.png
+!screenshots/test_registrar_pago_jonathanb_test_tc_pag_10_aceptar_excedente_justificado_ciclo1.png
 
 # Selenium y navegadores
 *.log

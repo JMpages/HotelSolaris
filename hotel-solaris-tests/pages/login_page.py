@@ -7,6 +7,8 @@ from .base_page import BasePage
 
 
 class LoginPage(BasePage):
+	"""Acciones y verificaciones de la pantalla de inicio de sesión."""
+
 	URL_PATH = "Modulos/Seguridad/Login.aspx"
 
 	USERNAME = None
@@ -22,10 +24,12 @@ class LoginPage(BasePage):
 		self.MESSAGE = self.by_id("lblMensaje")
 
 	def load(self) -> None:
+		"""Abre el formulario de acceso y espera el campo de usuario."""
 		self.open(self.URL_PATH)
 		self.visible(self.USERNAME)
 
 	def login(self, username: str, password: str) -> None:
+		"""Envía las credenciales de prueba y espera el cambio de página."""
 		self.set_value(self.USERNAME, username)
 		self.set_value(self.PASSWORD, password)
 		old_url = self.driver.current_url
@@ -33,9 +37,11 @@ class LoginPage(BasePage):
 		self.wait_for_redirect(old_url)
 
 	def error_message(self) -> str:
+		"""Lee el mensaje de autenticación cuando está presente."""
 		if not self.exists(self.MESSAGE):
 			return ""
 		return self.text(self.MESSAGE)
 
 	def is_logged_in(self) -> bool:
+		"""Indica si la URL actual corresponde al panel autenticado."""
 		return "dashboard" in self.driver.current_url.lower()

@@ -1,3 +1,9 @@
+"""Fixtures compartidas de navegador, autenticación, MySQL y capturas de fallo.
+
+La configuración se lee desde .env. La fixture bd_limpia ejecuta una
+restauración destructiva, protegida por DB_ALLOW_RESET.
+"""
+
 from __future__ import annotations
 
 import os
@@ -21,6 +27,7 @@ load_dotenv(ROOT_DIR / ".env")
 
 
 def _required_setting(name: str) -> str:
+	"""Obtiene una variable de entorno obligatoria para ejecutar las pruebas."""
 	value = os.getenv(name, "").strip()
 	if not value:
 		raise pytest.UsageError(f"Falta configurar {name} en el archivo .env")
@@ -28,12 +35,14 @@ def _required_setting(name: str) -> str:
 
 
 def _as_bool(value: str, default: bool = False) -> bool:
+	"""Convierte valores comunes de .env a booleanos."""
 	if not value:
 		return default
 	return value.strip().lower() in {"1", "true", "yes", "si", "sí"}
 
 
 def _chrome_driver(headless: bool) -> WebDriver:
+	"""Construye Chrome con la configuración visual solicitada."""
 	options = ChromeOptions()
 	if headless:
 		options.add_argument("--headless=new")
@@ -43,6 +52,7 @@ def _chrome_driver(headless: bool) -> WebDriver:
 
 
 def _edge_driver(headless: bool) -> WebDriver:
+	"""Construye Edge con la configuración visual solicitada."""
 	options = EdgeOptions()
 	if headless:
 		options.add_argument("--headless=new")
@@ -52,6 +62,7 @@ def _edge_driver(headless: bool) -> WebDriver:
 
 
 def _create_driver(browser: str, headless: bool) -> WebDriver:
+	"""Inicia el navegador pedido o prueba Chrome y Edge en modo automático."""
 	browser = browser.lower().strip()
 	if browser == "chrome":
 		return _chrome_driver(headless)
@@ -74,11 +85,13 @@ def _create_driver(browser: str, headless: bool) -> WebDriver:
 
 @pytest.fixture
 def app_url() -> str:
+	"""Expone la URL local configurada de IIS Express."""
 	return _required_setting("APP_URL")
 
 
 @pytest.fixture
 def driver() -> Iterator[WebDriver]:
+	"""Entrega un WebDriver por prueba y lo cierra al terminar."""
 	browser = os.getenv("BROWSER", "auto")
 	headless = _as_bool(os.getenv("HEADLESS", "false"))
 	browser_driver = _create_driver(browser, headless)
@@ -88,6 +101,7 @@ def driver() -> Iterator[WebDriver]:
 
 @pytest.fixture
 def login_recepcion(driver: WebDriver, app_url: str) -> WebDriver:
+	"""Inicia sesión con el usuario de recepción configurado en el .env."""
 	username = _required_setting("TEST_USERNAME")
 	password = _required_setting("TEST_PASSWORD")
 	login_page = LoginPage(driver, app_url)
@@ -101,16 +115,18 @@ def login_recepcion(driver: WebDriver, app_url: str) -> WebDriver:
 
 @pytest.fixture
 def bd_limpia() -> None:
-	"""Restaura la base de pruebas antes de un escenario que modifica datos."""
+	"""Prepara datos semilla; requiere DB_ALLOW_RESET y una BD desechable."""
 	restore_database()
 
 
 def _safe_filename(value: str) -> str:
+	"""Normaliza nombres de prueba para crear rutas de captura seguras."""
 	return re.sub(r"[^A-Za-z0-9_.-]+", "_", value).strip("_")
 
 
 @pytest.hookimpl(hookwrapper=True)
 def pytest_runtest_makereport(item: pytest.Item, call: pytest.CallInfo[None]):
+	"""Adjunta una captura cuando falla la fase de ejecución de un caso."""
 	outcome = yield
 	report = outcome.get_result()
 	if report.when != "call" or not report.failed:

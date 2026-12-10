@@ -1,10 +1,10 @@
--- Datos semilla para las pruebas del caso de uso Crear reserva.
+-- Datos semilla compartidos por las pruebas de CU-02 Crear reserva y CU-03 Registrar pago.
 --
--- PRECAUCIÓN: ejecutar únicamente sobre una base exclusiva de pruebas.
+-- PRECAUCIÓN: ejecutar únicamente sobre una base local y desechable de pruebas.
 -- La fixture bd_limpia exige DB_ALLOW_RESET=true antes de ejecutar este archivo.
--- Este script elimina las reservas, pagos y detalles existentes en la base indicada.
-
-USE sistema_hotelero;
+-- La conexión selecciona el esquema mediante DB_NAME; no agregar aquí un USE fijo,
+-- porque podría redirigir la restauración a otra base distinta a la configurada.
+-- Este script elimina todas las reservas, pagos y detalles de la base seleccionada.
 
 SET FOREIGN_KEY_CHECKS = 0;
 START TRANSACTION;

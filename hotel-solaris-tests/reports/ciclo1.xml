@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="4" skipped="0" tests="10" time="101.020" timestamp="2026-12-09T15:39:01.747374-05:00" hostname="DESKTOP-586TKKB"><testcase classname="tests.test_crear_reserva_jonathanb_21_30" name="test_tc_res_21_un_huesped" time="24.493"><failure message="AssertionError: La habitacion ya tiene una reserva activa en ese rango de fechas.&#10;assert False&#10; +  where False = is_on_reservations_page()&#10; +    where is_on_reservations_page = &lt;pages.crear_reserva_page.CrearReservaPage object at 0x0000022A2921ABA0&gt;.is_on_reservations_page">login_recepcion = &lt;selenium.webdriver.edge.webdriver.WebDriver (session="68a69767de0054b7f6f8b5512b108c1a")&gt;
+bd_limpia = None, app_url = 'APP_URL'
+
+    def test_tc_res_21_un_huesped(login_recepcion, bd_limpia, app_url):
+    	page, observation = _reservation_form(login_recepcion, app_url, "TC-RES-21", "101", "1")
+    
+&gt;   	reservation = _assert_reservation_saved(page, observation)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_crear_reserva_jonathanb_21_30.py:76: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+page = &lt;pages.crear_reserva_page.CrearReservaPage object at 0x0000022A2921ABA0&gt;
+observation = 'AUTO-TEST-JB-TC-RES-21'
+
+    def _assert_reservation_saved(page: CrearReservaPage, observation: str) -&gt; dict:
+    	page.save()
+&gt;   	assert page.is_on_reservations_page(), page.error_message()
+E    AssertionError: La habitacion ya tiene una reserva activa en ese rango de fechas.
+E    assert False
+E     +  where False = is_on_reservations_page()
+E     +    where is_on_reservations_page = &lt;pages.crear_reserva_page.CrearReservaPage object at 0x0000022A2921ABA0&gt;.is_on_reservations_page
+
+tests\test_crear_reserva_jonathanb_21_30.py:57: AssertionError</failure></testcase><testcase classname="tests.test_crear_reserva_jonathanb_21_30" name="test_tc_res_22_huespedes_igual_a_capacidad" time="9.761"><failure message="AssertionError: &#10;assert False&#10; +  where False = is_on_reservations_page()&#10; +    where is_on_reservations_page = &lt;pages.crear_reserva_page.CrearReservaPage object at 0x0000022A2932A210&gt;.is_on_reservations_page">login_recepcion = &lt;selenium.webdriver.edge.webdriver.WebDriver (session="4d81c053d38ca1e4ab5acb38623493d6")&gt;
+bd_limpia = None, app_url = 'APP_URL'
+
+    def test_tc_res_22_huespedes_igual_a_capacidad(login_recepcion, bd_limpia, app_url):
+    	page, observation = _reservation_form(login_recepcion, app_url, "TC-RES-22", "201", "4")
+    
+&gt;   	reservation = _assert_reservation_saved(page, observation)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_crear_reserva_jonathanb_21_30.py:84: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+page = &lt;pages.crear_reserva_page.CrearReservaPage object at 0x0000022A2932A210&gt;
+observation = 'AUTO-TEST-JB-TC-RES-22'
+
+    def _assert_reservation_saved(page: CrearReservaPage, observation: str) -&gt; dict:
+    	page.save()
+&gt;   	assert page.is_on_reservations_page(), page.error_message()
+E    AssertionError: 
+E    assert False
+E     +  where False = is_on_reservations_page()
+E     +    where is_on_reservations_page = &lt;pages.crear_reserva_page.CrearReservaPage object at 0x0000022A2932A210&gt;.is_on_reservations_page
+
+tests\test_crear_reserva_jonathanb_21_30.py:57: AssertionError</failure></testcase><testcase classname="tests.test_crear_reserva_jonathanb_21_30" name="test_tc_res_23_un_huesped_extra_muestra_recargo" time="10.397"><failure message="AssertionError: &#10;assert False&#10; +  where False = is_on_reservations_page()&#10; +    where is_on_reservations_page = &lt;pages.crear_reserva_page.CrearReservaPage object at 0x0000022A2930C190&gt;.is_on_reservations_page">login_recepcion = &lt;selenium.webdriver.edge.webdriver.WebDriver (session="1397d9ab25fd7d05ab2ced7589b38597")&gt;
+bd_limpia = None, app_url = 'APP_URL'
+
+    def test_tc_res_23_un_huesped_extra_muestra_recargo(login_recepcion, bd_limpia, app_url):
+    	page, observation = _reservation_form(login_recepcion, app_url, "TC-RES-23", "201", "5")
+    
+&gt;   	reservation = _assert_reservation_saved(page, observation)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_crear_reserva_jonathanb_21_30.py:92: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+page = &lt;pages.crear_reserva_page.CrearReservaPage object at 0x0000022A2930C190&gt;
+observation = 'AUTO-TEST-JB-TC-RES-23'
+
+    def _assert_reservation_saved(page: CrearReservaPage, observation: str) -&gt; dict:
+    	page.save()
+&gt;   	assert page.is_on_reservations_page(), page.error_message()
+E    AssertionError: 
+E    assert False
+E     +  where False = is_on_reservations_page()
+E     +    where is_on_reservations_page = &lt;pages.crear_reserva_page.CrearReservaPage object at 0x0000022A2930C190&gt;.is_on_reservations_page
+
+tests\test_crear_reserva_jonathanb_21_30.py:57: AssertionError</failure></testcase><testcase classname="tests.test_crear_reserva_jonathanb_21_30" name="test_tc_res_24_dos_huespedes_extra_durante_dos_noches" time="9.252"><failure message="AssertionError: &#10;assert False&#10; +  where False = is_on_reservations_page()&#10; +    where is_on_reservations_page = &lt;pages.crear_reserva_page.CrearReservaPage object at 0x0000022A2968D480&gt;.is_on_reservations_page">login_recepcion = &lt;selenium.webdriver.edge.webdriver.WebDriver (session="7dda68fbaf50237c107464456f300bc2")&gt;
+bd_limpia = None, app_url = 'APP_URL'
+
+    def test_tc_res_24_dos_huespedes_extra_durante_dos_noches(
+    	login_recepcion, bd_limpia, app_url
+    ):
+    	page, observation = _reservation_form(
+    		login_recepcion,
+    		app_url,
+    		"TC-RES-24",
+    		"201",
+    		"6",
+    		check_out_offset=22,
+    	)
+    
+&gt;   	reservation = _assert_reservation_saved(page, observation)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_crear_reserva_jonathanb_21_30.py:111: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+page = &lt;pages.crear_reserva_page.CrearReservaPage object at 0x0000022A2968D480&gt;
+observation = 'AUTO-TEST-JB-TC-RES-24'
+
+    def _assert_reservation_saved(page: CrearReservaPage, observation: str) -&gt; dict:
+    	page.save()
+&gt;   	assert page.is_on_reservations_page(), page.error_message()
+E    AssertionError: 
+E    assert False
+E     +  where False = is_on_reservations_page()
+E     +    where is_on_reservations_page = &lt;pages.crear_reserva_page.CrearReservaPage object at 0x0000022A2968D480&gt;.is_on_reservations_page
+
+tests\test_crear_reserva_jonathanb_21_30.py:57: AssertionError</failure></testcase><testcase classname="tests.test_crear_reserva_jonathanb_21_30" name="test_tc_res_25_supera_capacidad_mas_dos_extras" time="7.448" /><testcase classname="tests.test_crear_reserva_jonathanb_21_30" name="test_tc_res_26_cero_huespedes" time="7.286" /><testcase classname="tests.test_crear_reserva_jonathanb_21_30" name="test_tc_res_27_texto_en_cantidad_de_huespedes" time="7.392" /><testcase classname="tests.test_crear_reserva_jonathanb_21_30" name="test_tc_res_28_habitacion_ocupada" time="8.086" /><testcase classname="tests.test_crear_reserva_jonathanb_21_30" name="test_tc_res_29_habitacion_en_mantenimiento" time="7.493" /><testcase classname="tests.test_crear_reserva_jonathanb_21_30" name="test_tc_res_30_reserva_solapada_es_rechazada" time="7.635" /></testsuite></testsuites>

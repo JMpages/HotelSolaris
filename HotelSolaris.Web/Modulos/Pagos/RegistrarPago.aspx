@@ -1213,7 +1213,7 @@
                         </div>
                         <div class="amount-input-wrap">
                             <span class="amount-prefix">$</span>
-                            <asp:TextBox ID="txtMonto" runat="server" CssClass="amount-input" ReadOnly="true" TextMode="Number" step="0.01" placeholder="0.00" />
+                            <asp:TextBox ID="txtMonto" runat="server" CssClass="amount-input" TextMode="Number" min="0.01" step="0.01" placeholder="0.00" />
                             <span class="amount-suffix">USD</span>
                         </div>
                     </div>

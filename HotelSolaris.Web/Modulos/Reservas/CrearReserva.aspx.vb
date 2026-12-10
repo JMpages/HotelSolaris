@@ -13,8 +13,8 @@ Public Class CrearReserva
 
     Protected Sub Page_Load(ByVal sender As Object, ByVal e As EventArgs) Handles Me.Load
         If Not SeguridadPagina.ValidarAcceso(Me, SeguridadPagina.Recepcionista) Then Return
-        txtFechaEntrada.Text = Date.Today.ToString("yyyy-MM-dd")
         If Not IsPostBack Then
+            txtFechaEntrada.Text = Date.Today.ToString("yyyy-MM-dd")
             CargarUsuario()
             CargarCatalogos()
             txtFechaSalida.Text = String.Empty

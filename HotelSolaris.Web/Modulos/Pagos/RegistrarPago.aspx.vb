@@ -83,6 +83,11 @@ Public Class RegistrarPago
 
     Protected Sub BtnGuardarPago_Click(sender As Object, e As EventArgs)
         Try
+            Dim idReserva As Integer
+            If Not Integer.TryParse(ddlReserva.SelectedValue, idReserva) OrElse idReserva <= 0 Then
+                Throw New ValidacionException("Debe seleccionar una reserva.")
+            End If
+
             Dim monto As Decimal
             If Not Decimal.TryParse(txtMonto.Text.Trim(), NumberStyles.Number, CultureInfo.InvariantCulture, monto) Then
                 Throw New ValidacionException("El monto del pago no es válido.")
@@ -102,7 +107,7 @@ Public Class RegistrarPago
             Else
                 concepto = ""
             End If
-            Dim idPago = _pagoService.RegistrarPago(Convert.ToInt32(ddlReserva.SelectedValue), monto, idMetodoPago, Convert.ToInt32(Session("UsuarioId")), If(String.IsNullOrEmpty(concepto), txtJustificacion.Text.Trim(), concepto))
+            Dim idPago = _pagoService.RegistrarPago(idReserva, monto, idMetodoPago, Convert.ToInt32(Session("UsuarioId")), If(String.IsNullOrEmpty(concepto), txtJustificacion.Text.Trim(), concepto))
             Dim numeroVoucher = If(String.IsNullOrEmpty(concepto), ObtenerPrefijoVoucher(idMetodoPago) & "-" & idPago.ToString(), concepto)
             txtVoucherDisplay.Text = numeroVoucher
             lblMensaje.Text = "Pago registrado. Voucher: " & HttpUtility.HtmlEncode(numeroVoucher)

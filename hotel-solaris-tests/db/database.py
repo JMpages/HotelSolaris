@@ -8,11 +8,13 @@ import pymysql
 from pymysql.connections import Connection
 
 
+# La conexión usa exclusivamente los valores del .env de esta suite.
 ROOT_DIR = Path(__file__).resolve().parents[1]
 RESTORE_SCRIPT = ROOT_DIR / "db" / "restaurar.sql"
 
 
 def _required(name: str) -> str:
+	"""Devuelve una variable obligatoria o informa qué configuración falta."""
 	value = os.getenv(name, "").strip()
 	if not value:
 		raise RuntimeError(f"Falta configurar {name} en .env")
@@ -20,6 +22,7 @@ def _required(name: str) -> str:
 
 
 def _allow_reset() -> None:
+	"""Evita ejecutar el script destructivo sin consentimiento explícito."""
 	if os.getenv("DB_ALLOW_RESET", "false").strip().lower() not in {"1", "true", "yes", "si", "sí"}:
 		raise RuntimeError(
 			"La restauración está bloqueada. Configure DB_ALLOW_RESET=true "
@@ -28,6 +31,7 @@ def _allow_reset() -> None:
 
 
 def connection() -> Connection:
+	"""Abre una conexión al esquema indicado por DB_NAME."""
 	return pymysql.connect(
 		host=_required("DB_HOST"),
 		port=int(os.getenv("DB_PORT", "3306")),
@@ -41,11 +45,16 @@ def connection() -> Connection:
 
 
 def restore_database() -> None:
+	"""Recrea los datos semilla en la base seleccionada por la conexión."""
 	_allow_reset()
 	if not RESTORE_SCRIPT.exists():
 		raise FileNotFoundError(f"No existe el script de restauración: {RESTORE_SCRIPT}")
 
 	script = RESTORE_SCRIPT.read_text(encoding="utf-8")
+	# Comments may contain semicolons; remove full-line comments before splitting.
+	script = "\n".join(
+		line for line in script.splitlines() if not line.lstrip().startswith("--")
+	)
 	statements = [statement.strip() for statement in script.split(";") if statement.strip()]
 	with connection() as conn:
 		try:
@@ -59,6 +68,7 @@ def restore_database() -> None:
 
 
 def fetch_one(sql: str, params: tuple[Any, ...] = ()) -> dict[str, Any] | None:
+	"""Ejecuta una consulta parametrizada y devuelve como máximo una fila."""
 	with connection() as conn:
 		with conn.cursor() as cursor:
 			cursor.execute(sql, params)
@@ -66,6 +76,7 @@ def fetch_one(sql: str, params: tuple[Any, ...] = ()) -> dict[str, Any] | None:
 
 
 def fetch_all(sql: str, params: tuple[Any, ...] = ()) -> list[dict[str, Any]]:
+	"""Ejecuta una consulta parametrizada y devuelve todas sus filas."""
 	with connection() as conn:
 		with conn.cursor() as cursor:
 			cursor.execute(sql, params)
@@ -73,6 +84,7 @@ def fetch_all(sql: str, params: tuple[Any, ...] = ()) -> list[dict[str, Any]]:
 
 
 def count_reservations_by_observation(prefix: str = "AUTO-TEST-") -> int:
+	"""Cuenta reservas de prueba por prefijo de observación."""
 	result = fetch_one(
 		"SELECT COUNT(*) AS total FROM reservas WHERE observaciones LIKE %s",
 		(f"{prefix}%",),
@@ -81,6 +93,7 @@ def count_reservations_by_observation(prefix: str = "AUTO-TEST-") -> int:
 
 
 def find_reservation_by_observation(observation: str) -> dict[str, Any] | None:
+	"""Busca una reserva por su observación única de prueba."""
 	return fetch_one(
 		"SELECT id_reserva, id_cliente, fecha_entrada, fecha_salida, "
 		"cantidad_huespedes, descuento, impuestos, subtotal, total, "

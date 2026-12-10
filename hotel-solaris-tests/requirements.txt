@@ -1,6 +1,10 @@
+# Python runtime version is pinned in .python-version.
+# Dependencias de automatización UI con pytest y Selenium.
 pytest>=8.0,<9.0
 selenium>=4.15,<5.0
 pytest-html>=4.0,<5.0
+
+# Acceso y configuración de la base MySQL usada por las pruebas.
 PyMySQL>=1.1,<2.0
 python-dotenv>=1.0,<2.0
 
