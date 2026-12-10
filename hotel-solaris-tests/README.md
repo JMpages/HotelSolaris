@@ -13,9 +13,9 @@ Los escenarios de CU-02 Crear reserva se distribuyen entre cuatro integrantes:
 | Cristal Pinilla | `test_crear_reserva_cristalp_01_10.py` | `TC-RES-01` a `TC-RES-10` | Pendientes; son placeholders omitidos |
 | Jose Matos | `test_crear_reserva_josem_11_20.py` | `TC-RES-11` a `TC-RES-20` | Pendientes; son placeholders omitidos |
 | Jonathan Briceño | `test_crear_reserva_jonathanb_21_30.py` | `TC-RES-21` a `TC-RES-30` | Implementados; C1 6/10, C2 10/10 |
-| Kelvin Atencio | `test_crear_reserva_kelvina_31_40.py` | `TC-RES-31` a `TC-RES-40` | Pendientes; son placeholders omitidos |
+| Kelvin Atencio | `test_crear_reserva_kelvina_31_40.py` | `TC-RES-31` a `TC-RES-40` | Implementados; C1 3/10, C2 10/10 |
 
-Los 40 IDs se recopilan con pytest, pero **solo los diez de Jonathan están implementados**. Los otros treinta se marcan `skip` para no presentar placeholders como aprobados. Los promedios actuales de Crear reserva son personales, no grupales.
+Los 40 IDs se recopilan con pytest, pero **solo los veinte de Jonathan y Kelvin están implementados**. TC-RES-01 a TC-RES-20 siguen marcados `skip` para no presentar placeholders como aprobados. Los promedios actuales de Crear reserva son personales, no grupales. Los planes individuales están en [docs/plan_pruebas_jonathanb.md](docs/plan_pruebas_jonathanb.md) y [docs/plan_pruebas_kelvina.md](docs/plan_pruebas_kelvina.md).
 
 CU-03 Registrar pago tiene una suite independiente de Jonathan en `tests/test_registrar_pago_jonathanb.py`, con diez casos TC-PAG y sus reportes. No sumar esos diez casos a los 40 escenarios de CU-02.
 
@@ -253,13 +253,19 @@ python -m pytest --collect-only -q -k tc_res
 
 Debe listar 40 IDs TC-RES; los placeholders aparecerán como pruebas recopiladas, pero al ejecutarse se omiten.
 
-### Ejecutar los 10 casos implementados de Crear reserva
+### Ejecutar los casos implementados de Crear reserva
+
+Cada persona tiene diez escenarios. Se puede ejecutar una sola con su marker:
 
 ```powershell
 New-Item -ItemType Directory -Force reports\re_ejecuciones | Out-Null
 $env:DB_ALLOW_RESET = "true"
 $env:PYTEST_CYCLE = "ciclo2"
-python -m pytest tests/test_crear_reserva_jonathanb_21_30.py -m "cu02_crear_reserva and ciclo2" --junitxml=reports/re_ejecuciones/cu02_ciclo2.xml --html=reports/re_ejecuciones/cu02_ciclo2.html --self-contained-html
+
+python -m pytest tests/test_crear_reserva_jonathanb_21_30.py -m "cu02_crear_reserva and persona_jonathanb and ciclo2" --junitxml=reports/re_ejecuciones/cu02_jonathanb_ciclo2.xml --html=reports/re_ejecuciones/cu02_jonathanb_ciclo2.html --self-contained-html
+
+python -m pytest tests/test_crear_reserva_kelvina_31_40.py -m "cu02_crear_reserva and persona_kelvina and ciclo2" --junitxml=reports/re_ejecuciones/cu02_kelvina_ciclo2.xml --html=reports/re_ejecuciones/cu02_kelvina_ciclo2.html --self-contained-html
+
 $env:DB_ALLOW_RESET = "false"
 ```
 
@@ -320,7 +326,7 @@ pytest -n 2
 
 ## Evidencias y resultados
 
-Los archivos de ejecución nuevos quedan ignorados por Git. Se permiten en el repositorio únicamente los reportes históricos C1/C2 seleccionados, el resumen CSV de Jonathan y las capturas verificadas de fallos C1. `smoke.xml`, capturas de depuración, cachés y reportes temporales no forman parte de la evidencia final.
+Los archivos de ejecución nuevos quedan ignorados por Git. Se permiten en el repositorio únicamente los reportes históricos C1/C2 seleccionados, los resúmenes CSV de Jonathan y Kelvin y las capturas verificadas de fallos C1. `smoke.xml`, capturas de depuración, cachés y reportes temporales no forman parte de la evidencia final.
 
 Para cada caso se debe registrar:
 
@@ -338,7 +344,7 @@ Un caso no debe marcarse como aprobado hasta haber sido ejecutado y verificado.
 
 Antes de afirmar un promedio grupal de 40 pruebas, los responsables deben:
 
-1. Implementar TC-RES-01–20 y TC-RES-31–40, retirando `skip` solo cuando cada escenario tenga aserciones reales.
+1. Implementar TC-RES-01–20, retirando `skip` solo cuando cada escenario tenga aserciones reales.
 2. Ejecutar el mismo conjunto activo en ambos ciclos y guardar reportes completos.
 3. Calcular el promedio grupal solo sobre los escenarios efectivamente ejecutados en ambos ciclos.
 
