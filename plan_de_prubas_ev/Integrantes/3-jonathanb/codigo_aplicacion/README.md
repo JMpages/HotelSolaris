@@ -1,0 +1,1 @@
+Estos archivos son copias de referencia para documentar el ajuste de CU-03. Las fuentes canónicas permanecen en `HotelSolaris.Web/Modulos/Pagos/RegistrarPago.aspx` y `HotelSolaris.Web/Modulos/Pagos/RegistrarPago.aspx.vb`; modifica esas fuentes del proyecto, no estas copias.
