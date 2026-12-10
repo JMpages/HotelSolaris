@@ -408,7 +408,7 @@ def test_tc_res_17_rango_cruza_fin_de_mes(login_recepcion: WebDriver, app_url: s
 	assert detail is not None and int(detail["cantidad_noches"]) == expected_nights
 
 
-def test_tc_res_18_rango_ano_bisiesto(login_recepcion: WebDriver, app_url: str, bd_limpia) -> None:
+def test_tc_res_18_rango_anio_bisiesto(login_recepcion: WebDriver, app_url: str, bd_limpia) -> None:
 	"""TC-RES-18: Entrada 28/02/2028 y salida 01/03/2028 -> Acepta el rango y calcula 2 noches."""
 	check_in, check_out = _next_leap_february_range(date.today())
 	assert check_in == date(2028, 2, 28) and check_out == date(2028, 3, 1)
